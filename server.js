@@ -1,29 +1,41 @@
 const express = require("express");
-const bodyParser = require("body-parser");
 const path = require("path");
 
 const app = express();
 const PORT = 5000;
 
-// middleware
-app.use(bodyParser.urlencoded({ extended: true }));
-app.use(express.static("public"));
+app.use(express.urlencoded({ extended: true }));
 
-// view engine
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
-// GET → render form page
+let users = [];
+
+// 🔹 Form page
 app.get("/", (req, res) => {
-  res.render("index");
+  res.render("index", { error: null });
 });
 
-// POST → handle form submission
-app.post("/submit", (req, res) => {
-  const { name, email } = req.body;
+// 🔹 Result page (IMPORTANT FIX)
+app.get("/result", (req, res) => {
+  res.render("result", { users: users });
+});
 
-  // send data to result page
-  res.render("result", { name, email });
+// 🔹 Handle form
+app.post("/submit", (req, res) => {
+  const { name, email, age } = req.body;
+
+  if (!name || !email || !age) {
+    return res.render("index", { error: "All fields are required" });
+  }
+
+  if (age < 18) {
+    return res.render("index", { error: "Age must be 18+" });
+  }
+
+  users.push({ name, email, age });
+
+  res.redirect("/result");   // ✅ redirect instead of render
 });
 
 app.listen(PORT, () => {

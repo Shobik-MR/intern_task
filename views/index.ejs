@@ -1,21 +1,61 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>User Form</title>
+  <title>User Registration</title>
 </head>
-<body>
 
-  <h2>User Registration</h2>
+<body style="font-family:Arial;  background: linear-gradient(to right, #0a2540, #1e90ff); display: flex ;margin: 40px auto; justify-content: center;text-align: center; ">
 
-  <form action="/submit" method="POST">
-    <label>Name:</label>
-    <input type="text" name="name" required><br><br>
+<h2 style="color:rgb(240, 240, 245);">User Registration</h2>
 
-    <label>Email:</label>
-    <input type="email" name="email" required><br><br>
 
-    <button type="submit">Submit</button>
-  </form>
+<% if (error) { %>
+  <p style="color:red;"><%= error %></p>
+<% } %>
+
+<form action="/submit" method="POST"
+      onsubmit="return validateForm()"
+      style="background:white; padding:20px; width:300px; border-radius:10px;margin: 1px solid black;">
+
+  <label>Name:</label><br>
+  <input type="text" name="name" id="name"
+         style="width:100%; margin-bottom:10px;"><br>
+
+  <label>Email:</label><br>
+  <input type="email" name="email" id="email"
+         style="width:100%; margin-bottom:10px;"><br>
+
+  <label>Age:</label><br>
+  <input type="number" name="age" id="age"
+         style="width:100%; margin-bottom:10px;"><br>
+
+  <button type="submit"
+          style="background:green; color:white; padding:10px; border:none;">
+    Submit
+  </button>
+
+</form>
+
+<script>
+function validateForm() {
+
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let age = document.getElementById("age").value;
+
+  if (name === "" || email === "" || age === "") {
+    alert("All fields are required");
+    return false;
+  }
+
+  if (age < 18) {
+    alert("Age must be 18+");
+    return false;
+  }
+
+  return true;
+}
+</script>
 
 </body>
 </html>
