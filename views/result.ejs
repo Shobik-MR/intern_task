@@ -1,30 +1,45 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Stored Users</title>
+<title>Stored Users</title>
 </head>
+
 <body>
 
-<h2>Form Submitted Successfully </h2>
+<h2>Form Submitted Successfully</h2>
 
 <h3>Saved Users:</h3>
+
 <ul>
 
-  <% if (typeof users !== "undefined" && users.length > 0) { %>
+<% if (users.length > 0) { %>
 
-    <% users.forEach(user => { %>
-      <li>
-        <strong>Name:</strong> <%= user.name %> <br></li>
-        <li><strong>Email:</strong> <%= user.email %> <br></li>
-        <li><strong>Age:</strong> <%= user.age %></li>
-      
-    <% }) %>
+<% users.forEach(user => { %>
 
-  <% } else { %>
-      <p>No users found</p>
-  <% } %>
+<li>
+<strong>Name:</strong> <%= user.name %>
+</li>
+
+<li>
+<strong>Email:</strong> <%= user.email %>
+</li>
+
+<li>
+<strong>Age:</strong> <%= user.age %>
+</li>
+
+<hr>
+
+<% }) %>
+
+<% } else { %>
+
+<p>No users found</p>
+
+<% } %>
 
 </ul>
+
 <a href="/">Go Back</a>
 
 </body>
